@@ -37,6 +37,17 @@
 
     <p id="if-not-started">Select a product to begin editing...</p>
 
+    
+
+    <form method="post">
+        <button type="submit" name="create_product" class="create-product">Create Product</button>
+    </form>
+
+    
+
+    
+    
+
 
 
 
@@ -91,6 +102,24 @@
             color: #64a668;
             font-size: clamp(1.5rem, 3vw, 2.5rem);
             padding-left: 25px;
+        }
+
+        .create-product {
+            color:white;
+            background-color: #0b4c44;
+            border-radius: 20px;
+            margin-left: 50px;
+            text-decoration: none;
+            border: none;
+            display: inline-block;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 16px 32px;
+            
+        }
+
+        .create-product:hover {
+            padding: 18px 34px;
         }
 
         .product-grid {
@@ -176,6 +205,71 @@
     $submitted = false;
     $noEffect = false;
     $inputError = false;
+    // create a new product
+    
+
+    $createProduct = false;
+    
+    // onclick event for the create product button
+
+
+    // user input for creating a new product
+    
+
+         if (isset($_POST['create_product'])) {
+        $sql_create = "INSERT INTO Products (name, image, price, stock) VALUES ('New Product', 'assets/', 0.00, 0)";
+
+        $createProduct = true;
+        
+        
+        
+
+        
+
+
+        
+        // Execute the query
+        if (mysqli_query($conn, $sql_create)) {
+            
+            $new_product_id = mysqli_insert_id($conn);
+            echo '<form method="post" action="edit_products.php?product_id=' . (int) $new_product_id . '" class="edit-form">
+            
+                    <label>NAME: </label> 
+                    <input type="text" name="name" value=""><br>
+                    <label>PRICE: </label> <input type="text" name="price" value=""><br>
+                    <label>IMAGE: </label> <input type="text" name="image" value="../assets/"><br>
+                    <label>STOCK: </label><input type="number" name="stock" value=""><br>
+                    <button type="submit" name="submit_new_product">Submit</button>
+                    </form>';
+            
+        } else {
+            echo "Error creating product: " . mysqli_error($conn);
+        }
+
+
+    }
+
+
+    // Delete Product
+    if (isset($_POST['delete_product'])) {
+        $product_id_to_delete = $_POST['delete_product'];
+        $sql_delete = "DELETE FROM Products WHERE product_id=?";
+        $stmt_delete = mysqli_prepare($conn, $sql_delete);
+        mysqli_stmt_bind_param($stmt_delete, "i", $product_id_to_delete);
+        mysqli_stmt_execute($stmt_delete);
+        if (mysqli_stmt_affected_rows($stmt_delete) > 0) {
+            echo '<p style="color: green; margin-left: 90px;">Product deleted successfully.</p>';
+        } else {
+            echo '<p style="color: gray; margin-left: 90px;">No Products Deleted.</p>';
+        }
+
+    }
+
+
+
+
+
+
 
 
     if (isset($_GET['product_id'])) {
@@ -186,16 +280,17 @@
                 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $name = trim($_POST['name'] ?? '');
                     $price = $_POST['price'] ?? '';
+                    $image = trim($_POST['image'] ?? '');
                     $stock = $_POST['stock'] ?? '';
 
 
 
 
                     if ($name !== '' && is_numeric($price) && $price >= 0 && filter_var($stock, FILTER_VALIDATE_INT) !== false && $stock >= 0) {
-                        $sql_update = "UPDATE Products SET name = ?, price = ?, stock= ? WHERE product_id=?";
+                        $sql_update = "UPDATE Products SET name = ?, price = ?, image = ?, stock = ? WHERE product_id=?";
                         $sql_update_stmt = mysqli_prepare($conn, $sql_update);
 
-                        mysqli_stmt_bind_param($sql_update_stmt, "sdii", $name, $price, $stock, $product_id);
+                        mysqli_stmt_bind_param($sql_update_stmt, "sdssd", $name, $price, $image, $stock, $product_id);
                         mysqli_stmt_execute($sql_update_stmt);
                         $changedRows = mysqli_stmt_affected_rows($sql_update_stmt);
                     
@@ -241,8 +336,10 @@
                     <label>NAME: </label> 
                     <input type="text" name="name" value="' . htmlspecialchars($row['name']) . '"><br>
                     <label>PRICE: </label> <input type="text" name="price" value="' . htmlspecialchars($row['price']) . '"><br>
+                    <label>IMAGE: </label> <input type="text" name="image" value="' . htmlspecialchars($row['image']) . '"><br>
                     <label>STOCK: </label><input type="number" name="stock" value="' . htmlspecialchars($row['stock']) . '"><br>
                     <button type="submit" value="' . htmlspecialchars($row['product_id']) . '">Submit</button>
+                    <button type="submit" name="delete_product" value="' . htmlspecialchars($row['product_id']) . '" style="background-color: red; color: white;">Delete Product</button>
                     </form>
                     ';
         if ($submitted) {

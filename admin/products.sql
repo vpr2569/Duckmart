@@ -16,3 +16,7 @@ VALUES
     (1, 'Apples', '../assets/Apples.jpg', 3.00, 25),
     (2, 'Bread', '../assets/Bread.jpg', 2.99, 15),
     (3, '3', '../assets/milk.jpg', 3.69, 10);
+
+
+
+DELETE FROM Products WHERE product_id = 4 OR product_id = 5 OR product_id = 6 OR product_id = 7;
