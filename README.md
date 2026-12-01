@@ -42,8 +42,6 @@ Duckmart provides daily essentials including perishables, packaged foods, bevera
 - Reserve Food
 - Customer Login Page
 - My Account
-- Order History
-- Store Location
 - Contact Us
 
 ### Administrator Pages 
