@@ -41,8 +41,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $_SESSION["first_name"] = $customer["first_name"];
             $_SESSION["last_name"] = $customer["last_name"];
             $_SESSION["email"] = $customer["email"];
+            $_SESSION["username"] = $customer["username"];
 
-            header("Location: myaccount.php");
+            header("Location: myaccount_new.php");
             exit();
 
         } else {
