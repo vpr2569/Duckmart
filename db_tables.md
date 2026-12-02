@@ -7,8 +7,6 @@ Stores customer and administrator accounts
  
 
 
-
-
 | user_id | Unique identifier for each user |
 
 | username | unique name for each user |
@@ -20,8 +18,6 @@ Stores customer and administrator accounts
 | last_name | Last name of a user |
 
 | email | Email address of the user |
-
-| address | Delivery and Billing address of the user |
 
 | role | Permissions assigned to user |
 
@@ -46,22 +42,10 @@ Stores all of the products offered in DuckMart.
 
 | sale_price | Price of discounted item |
 
-## Categories
-
-Organizes products by grocery category.
-
-
-| category_id | Unique Identifier for category |
-
-| category_name | Name category is listed as |
 
 ## Shopping_Carts
 
 Tracks customers' shopping carts.
-
-| cart_id | Unique Identifier for each cart |
-
-| user_id | Unique Identifier for each user |
 
 | session_id | Unique Identifier that links user to cart |
 
@@ -69,52 +53,12 @@ Tracks customers' shopping carts.
 
 Tracks the products and quantities in each cart. 
 
-| cart_item_id | Unique Identifier for item in the cart |
-
-| cart_id | Unique Identifier for the cart |
-
 | product_id | Unique Identifier for each product |
 
 | quantity | Number of each item in cart |
 
-## Orders
 
-Stores customer orders and their delivery information.
 
-| order_id | Unique Identifier for each order the user makes |
-
-| user_id | Unique Identifier for each user |
-
-| order_date | Tracks the date the the order was made |
-
-| delivery_slot_id | Unique Identifier for the delivery time slot |
-
-| status | The status of the order(delivered, shipped, failed delivery, etc.)
-
-## Order_Items
-
-Stores the induvidual products in each order. 
-
-| order_item_id | Unique Identifier for item in the order |
-
-| order_id | Unique Identifier for each order |
-
-| product_id | Unique Identifier for each product |
-
-| quantity | Number if items in each order |
-
-| unit_price | Price per unit when the order was placed |
-
-## Delivery_Slots
-Stores available delivery times.
-
-| delivery_slot_id | UUnique Identifier for the delivery time slot |
-
-| delivery_date | Estimated date the products will be delivered |
-
-| start_time | Start of the delivery window |
-
-| end_time | End of the delivery window |
 
 
 
