@@ -1,29 +1,13 @@
 # Duckmart
 ## Group Members
 
-Elijah Goglin - Paragraph on website data
+Elijah Goglin 
 
-Joseph Kang - Proposed pages
+Joseph Kang 
 
-Alizabeth Hayden - Data Planning
+Alizabeth Hayden
 
-David Larbi - Transfer to Readme file(Headings, Bulleted lists, Bold text, Paragraphs)
-
-## To Do List
-#### Done:
-- Create Repository & Add Members - Elijah
-- Organize Repository - Lizzy & Elijah
-- Home Page - Elijah
-- Color Palette - Lizzy
-- Create Logo - Lizzy
-- Product Details - Elijah
-- Product Search - Elijah
-- All Admin Pages - Lizzy
-- Login, Profile, Store Location, Contact us Pages- Lizzy
-- Reserve Food Page Design - David
-- Order History Page Design - Joseph
-  
-#### Left to Do: 
+David Larbi
 
 ## Business Name
 	Duckmart Grocery Store
